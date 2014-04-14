@@ -71,7 +71,7 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
    $ module load anaconda
    ```
 
-## Configuring
+## Configuring notebook server
 
 1. Create the ipython config dir
 
@@ -119,7 +119,7 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
 
   Note that you need to change `<username>` above!
 
-## Running
+## Running a notebook server
 
 1. Log into one of the dev- machines (dev-intel10 in this case).
 
@@ -196,6 +196,48 @@ and that's why we connect to https://127.0.0.1:8888
 
 The command might look weird because SSH has an argument which is not used normally. After the host you can send a command to be run remotely, and I'm using this to chain two SSH commands. If you want to get really fancy you can chain even more, but I think it is already confusing enough =P
 
+## Easy way to use IPython.parallel with Torque
+
+  There is a Python module called [cluster_helper][1] which abstracts the usage of IPython.parallel.
+  Install it with
+
+  ```bash
+  $ pip install ipython-cluster-helper
+  ```
+
+  Once installed you can use it as a context manager. For example
+
+  ```python
+  from cluster_helper.cluster import cluster_view
+
+  def long_running_function(n):
+      machine_name = !uname -a
+      return (n * 2, machine_name)
+
+  with cluster_view(scheduler="torque", queue="main", num_jobs=5, 
+                    extra_params={'resources': "walltime=01:00:00;account=ged-intel11;mem=64mb"}) as view:
+      result = view.map(long_running_function, range(200))
+  ```
+  
+  - scheduler and queue will always be the same ('torque' and 'main').
+
+  - num_jobs: how many parallel jobs will be executed. 
+    There is a hard limit of 512 in our HPCC, but usually you don't need that much: these jobs can be reused
+    once tasks are finished. In this example I'm using five jobs, but running 200 tasks!
+
+  - extra_params: this is not so well documented, but you can pass the PBS resources list in this param.
+    You can check the [HPCC docs][3] for more info, but important ones are:
+
+      - walltime: how much time the job will take to execute. Remember! The job is killed after this period!
+
+      - account: we can use 'ged-intel11' to have priority in the 1TB RAM machine.
+
+      - mem: how much memory the job will use.
+
+  Tip: since we are using IPython, the '!' syntax works, and you can execute shell commands (see the example).
+
+  [Complete example with output][2]
+
 ## References
 
 https://wiki.hpcc.msu.edu/display/hpccdocs/User+Created+Modules
@@ -203,3 +245,7 @@ https://wiki.hpcc.msu.edu/display/hpccdocs/User+Created+Modules
 http://ipython.org/ipython-doc/stable/interactive/public_server.html
 
 http://nbviewer.ipython.org/github/ipython/ipython-in-depth/blob/master/notebooks/Running%20a%20Secure%20Public%20Notebook.ipynb
+
+[1]: https://github.com/roryk/ipython-cluster-helper
+[2]: http://nbviewer.ipython.org/gist/luizirber/e5fd8d7b8310aa1f05fc
+[3]: https://wiki.hpcc.msu.edu/display/hpccdocs/Scheduling+Jobs#SchedulingJobs-qsuboptions
