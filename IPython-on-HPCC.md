@@ -238,6 +238,10 @@ The command might look weird because SSH has an argument which is not used norma
 
   [Complete example with output][2]
 
+## Table of contents extension
+
+https://github.com/minrk/ipython_extensions#table-of-contents
+
 ## References
 
 https://wiki.hpcc.msu.edu/display/hpccdocs/User+Created+Modules
