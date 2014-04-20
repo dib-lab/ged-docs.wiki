@@ -13,6 +13,8 @@ Availability:
 Camille's Use Cases:
     I commonly use BLAST+ for basic homology searches, to validate assembled transcripts. blastn (nucleotide to nucleotide) is great for searching mRNA transcripts against a genome reference, while blastx (nucleotide to protein) finds use in searching against more divergent species. For the most divergent species, tblastx (translated nucleotide to translated nucleotide) should be used; for example, when searching mRNA transcripts against microbial genomes for contamination.
 
+    BLAST+ can also be used for basic annotation; see the `Eel Pond Protocol <https://khmer-protocols.readthedocs.org/en/v0.8.4/mrnaseq/>`_ for an example using the older BLASTALL.
+
 Camille's Parameters:
     .. code:: 
         
