@@ -22,6 +22,6 @@ or for a tab format
 `./blat database query output.txt -t=dna -q=rna -noHead -out=blast8`  
 database = genomic fasta  
 query = RNA fasta  
-Some programs require the header, for others you need to remove it. [baa.pl]() for example needs the header, [gimme]() works without the header. So depending on what you want to do with the output decide wether you need the header or not.  
+Some programs require the header, for others you need to remove it. [baa.pl](https://github.com/ged-lab/ged-docs/wiki/baa.pl) for example needs the header, [gimme]() works without the header. So depending on what you want to do with the output decide wether you need the header or not.  
 __Performance:__  
 A fast way to estimate transcriptome completeness of genome assemblies, even if you use larger fasta files.
