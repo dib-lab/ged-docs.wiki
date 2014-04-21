@@ -11,6 +11,7 @@ BLAT (BLAST-like alignment tool) is a pairwise sequence alignment algorithm.
 BLAT produces two major classes of alignments:  
 * at the DNA level between two sequences that are of 95% or greater identity, but which may include large inserts.
 * at the protein or translated DNA level between sequences that are of 80% or greater identity and may also include large inserts.  
+
 Commonly used for rapid mRNA/DNA and cross-species protein alignments.  
 __Availability:__  
 No installation required. Just download and unzip the blatSuite.  
