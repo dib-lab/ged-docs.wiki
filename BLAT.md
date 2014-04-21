@@ -1,6 +1,6 @@
 __Tool:__  
 [BLAT](https://genome.ucsc.edu/goldenPath/help/blatSpec.html)   
-__Publication:__
+__Publication:__  
 http://www.ncbi.nlm.nih.gov/pubmed/11932250  
 __Version:__  
 latest version of blatSuite  
