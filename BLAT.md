@@ -1,11 +1,7 @@
 __Tool:__  
 [BLAT](https://genome.ucsc.edu/goldenPath/help/blatSpec.html)   
 __Publication:__  
-http://www.ncbi.nlm.nih.gov/pubmed/11932250  
-__Version:__  
-latest version of blatSuite  
-`curl -O http://genome-test.cse.ucsc.edu/~kent/exe/linux/blatSuite.zip`  
-`unzip blatSuite.zip`  
+http://www.ncbi.nlm.nih.gov/pubmed/11932250    
 __Purpose:__  
 BLAT (BLAST-like alignment tool) is a pairwise sequence alignment algorithm.  
 BLAT produces two major classes of alignments:  
@@ -15,6 +11,8 @@ BLAT produces two major classes of alignments:
 Commonly used for rapid mRNA/DNA and cross-species protein alignments.  
 __Availability:__  
 No installation required. Just download and unzip the blatSuite.  
+`curl -O http://genome-test.cse.ucsc.edu/~kent/exe/linux/blatSuite.zip`  
+`unzip blatSuite.zip`   
 __Nic's Use Cases:__  
 I use BLAT to align RNA to genomic data in a fast way to examine transcriptome completeness of genome assemblies.  
 __Nic's Parameters:__  
