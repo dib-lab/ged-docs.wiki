@@ -73,6 +73,13 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
 
 ## Configuring notebook server
 
+0. Make sure anaconda is loaded:
+
+  ``` bash
+  $ module use ~/modulefiles
+  $ module load anaconda
+  ```
+
 1. Create the ipython config dir
 
   ``` bash
@@ -106,7 +113,7 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
   $ vi ~/.ipython/profile_nbserver/ipython_notebook_config.py
   ```
 
-  File content:
+  File content (don't forget to change <username> and the password!):
 
   ``` python
   c = get_config()
@@ -137,7 +144,7 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
 3. In your computer,
 
   ``` bash
-  $ ssh -t -L 8888:localhost:7000 hpcc.msu.edu "ssh -L 7000:localhost:8888 dev-intel10"
+  $ ssh -t -L 8888:localhost:7000 <username>@hpcc.msu.edu "ssh -L 7000:localhost:8888 dev-intel10"
   ```
 
 4. Go to https://127.0.0.1:8888
