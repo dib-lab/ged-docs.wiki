@@ -1,12 +1,12 @@
-* [[Home]]
+[[Home]]
 
-* [[baa.pl]]
+[[baa.pl]]
 
-* [[BLAT]]
+[[BLAT]]
 
-* [[BLAST]]
+[[BLAST]]
 
-* IPython
+IPython
   * [[IPython on HPCC|IPython-on-HPCC]]
     * [[Installing|IPython-on-HPCC#installing]]
     * [[Configuring a notebook server|IPython-on-HPCC#configuring-notebook-server]]
