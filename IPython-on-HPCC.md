@@ -147,6 +147,7 @@ If you didn't install your own Anaconda, there is one available on HPCC modules:
 
   ``` bash
   $ tmux  ## or "tmux attach"
+  $ module load ~/modulefiles  ## or module use /opt/software/ged-software/modulefiles
   $ ipython notebook --profile=nbserver
   ```
 
