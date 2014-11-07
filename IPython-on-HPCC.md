@@ -73,10 +73,17 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
 
 ## Configuring notebook server
 
-0. Make sure anaconda is loaded:
+0. Make sure anaconda is loaded.
 
   ``` bash
   $ module use ~/modulefiles
+  $ module load anaconda
+  ```
+
+If you didn't install your own Anaconda, there is one available on HPCC modules:
+
+  ``` bash
+  $ module use /opt/software/ged-software/modulefiles
   $ module load anaconda
   ```
 
@@ -95,7 +102,9 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
 3. Generate a self-signed certificate for SSL
 
   ``` bash
+  $ module unload anaconda
   $ openssl req -x509 -nodes -days 365 -newkey rsa:1024 -keyout ~/.ipython/profile_nbserver/security/mycert.key -out ~/.ipython/profile_nbserver/security/mycert.crt
+  $ module load anaconda
   ```
 
 4. Create a password. The output will be used in the next step.
