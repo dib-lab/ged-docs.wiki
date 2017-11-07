@@ -73,6 +73,8 @@ http://09c8d0b2229f813c1b93-c95ac804525aac4b6dba79b00b39d1d3.r79.cf1.rackcdn.com
 
 ## Configuring notebook server
 
+** NOTE **: this section is outdated, see https://jupyter-notebook.readthedocs.io/en/stable/public_server.html for updated info
+
 0. Make sure anaconda is loaded.
 
   ``` bash
